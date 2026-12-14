@@ -1,0 +1,35 @@
+@baseUrl = https://tu-servicio.onrender.com
+
+###  usuario de prueba
+# @name login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+    "username": "elmer",
+    "psw": "250482"
+}
+
+@token = {{login.response.body.access_token}}
+
+### 2. Consultar credenciales del usuario autenticado
+GET {{baseUrl}}/credenciales
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 3. Multiplicar dos matrices compatibles (2x3 por 3x2)
+POST {{baseUrl}}/multiplica
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "matriz_a": [
+        [1, 2, 3],
+        [4, 5, 6]
+    ],
+    "matriz_b": [
+        [7, 8],
+        [9, 10],
+        [11, 12]
+    ]
+}
